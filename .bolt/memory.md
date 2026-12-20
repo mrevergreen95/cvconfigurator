@@ -1,16 +1,24 @@
-# Project memory
+# CV Configurator — projectcontext
 
-## Product intent & audience
+## Product intent & doel
+- B2B-demo: interactieve **CV-ketel & hybride warmtepomp adviseur** voor Nederlandse installatiebedrijven, merkneutraal (Intergas, Remeha, Nefit Bosch, Vaillant, ATAG + advies).
+- Eén interactieve homepage met 5-fasen configurator (Situatie → Woning → Warm water → Installatie → Voorstel), dynamische route op basis van antwoorden.
+- Webdash v17-architectuur: LeadForm.astro-engine, floating labels, progressive disclosure contactblokken, Webdash Cloudflare webhook-leadrouter, WhatsApp-modal + handoff, foto-upload met canvas-compressie (max 1200px, JPEG 0.8), demoMode standaard aan.
 
-- Showcase- en leadgeneratie-platform **KozijnConfigurator** voor kunststof en aluminium kozijnen, hefschuifpuien, openslaande tuindeuren en voordeuren inclusief vakkundige inmeting en montage in Nederland.
-- Doel: hoog-converterende interactieve 2.5D visuele productconfigurator in de Hero op desktop en mobiel, gekoppeld aan de bestaande Webdash Cloudflare Worker lead-router, WhatsApp-bevestiging en telefoonknoppen.
-- Twee visuele configurator-flows:
-  1. **Flow A — Raamkozijnen samenstellen** (op `/configurator/kozijn-bg-rood.webp` en `/configurator/kozijn-bg-donker.webp`): aantal/situatie → raammodel & vakindeling → materiaal & HVL/verstek hoekverbinding → buitenkleur & structuur → HR++/HR+++ isolatieglas & afstandhouder → comfortopties (ventilatierooster, inzethor, rolluik, kruisroeden, binnenafwerking) → overzicht, termijn & V17 contact.
-  2. **Flow B — Schuifpui & Deuren samenstellen** (op `/configurator/pui-bg-rood.webp` en `/configurator/pui-bg-donker.webp` met vaste terrasvloerlijn op `y = 365` in `viewBox="0 0 800 450"`): producttype (hefschuifpui, openslaande tuindeuren, voordeur, achterdeur) → breedte & zijlichten/bovenlicht → materiaal & RAL-kleur → gelaagd veiligheidsglas (HR++/Triple) → pui-/deur-opties (vlakke dorpel, plissé hordeur, SKG*** beslag, kruisroeden, borstwering/geveldoorbraak) → overzicht, termijn & V17 contact.
-  3. **Snel-kaart**: complete woning (6+ kozijnen) of direct gratis inmeetafspraak.
+## Technische basis
+- Astro 5 static output, Tailwind CSS 4 via @tailwindcss/vite, `@`-alias naar `./src`.
+- Vlaggen centraal in `src/lib/data.ts` → `company`: `showConfiguratorPrices: false`, `enableHybrid`, `enableUrgentCallback`, `enableMaintenance`, `enableSmartThermostat`, `enableBrandPreference`, `demoMode: true`, `brands`.
+- `showConfiguratorPrices: false` → alleen adviesprofiel + offerte-CTA; `true` → bandbreedte incl. btw; complexe situaties (verplaatsing, VvE-afvoer, collectieve verwarming, onbekende plek) → "Prijs na technische beoordeling".
+- Studio-achtergronden exclusief: `/hero-cv.webp`, `/configurator/cv-zolder.webp`, `/configurator/cv-berging.webp`, `/configurator/cv-buiten.webp`, `/configurator/cv-comfort.webp` (1280×720). Nog niet lokaal aanwezig; `scripts/compress-images.mjs` haalt ze bij predev/prebuild op via `RAW_BASE = 'https://raw.githubusercontent.com/mrevergreen95/cvconfigurator/main/public/'` met RIFF/WEBP-validatie en herstelprocedure.
+- 2.5D-studio: `viewBox="0 0 800 450"`, ketel cx=400/cy=195 (148×225), buitenunit x=255–545, voeten y≈368, muur/bestrating-overgang y=335; unieke SVG-id-prefixes per instantie (`${uid}-...`); functies `buildBoilerSVG()`, `buildOutdoorUnitSVG()`, `buildThermostatSVG()`, `updateHeatingStudio()`, `renderHeatingSummary()`, `getActiveHeatingSteps()` in `src/components/LeadForm.astro`.
 
-## Technical guardrails
+## Visuele identiteit
+- Primary #F97316 (hover #EA580C), dark navy #0F2239, secundair navy #173653, achtergrond #F4F7FA, success/hybride accent #059669, tekst #152538.
+- Beeldmerk: gestileerde oranje vlam + ketelsilhouet op navy badge; woordmerk "CV Configurator" (CV navy + Configurator oranje).
+- Font: Inter (400/600/800).
 
-- Stack: Astro v5 + Tailwind CSS v4 (`@tailwindcss/vite`), pure Vanilla JS & parametrische 2.5D SVG over `16:9` WebP gevel-ondergronden in `public/configurator/`.
-- Prijzen worden volledig geregeld via `company.showConfiguratorPrices` in `src/lib/data.ts` (standaard `false` voor B2B-demo's, volledig werkende bandbreedteberekening wanneer `true`).
-- Behoud de Webdash webhook payload (`portal_url`, `address`, `straat`, `fax_number` honeypot, Canvas foto-compressie, 3-bloks progressive disclosure en directe WhatsApp samenvatting op het bedanktscherm).
+## Payload-contract (Webdash)
+- `vraag1_tekst: 'Gewenste oplossing'`, `vraag2_tekst: 'Woning'`, `vraag3_tekst: 'Warmwatercomfort'`; volledige configuratie in `omschrijving`; `foto_naam` default `ketel.jpg`; `foto_base64: null` bij tekst; `uitvoertermijn: 'Spoed'` bij spoedflow; één JSON POST via `company.webhook`; demoMode → lokale gemarkeerde voorbeeldaanvraag zonder POST; productiemodus: offline queue `lead_offline_queue`, successcherm met WhatsApp-bevestiging (`data-wa-direct`), Bel direct, Nieuwe aanvraag (volledige reset).
+
+## Status
+- Alle bestanden herschreven naar CV-context; build en typecheck draaien via npm scripts; kwaliteitstest: 15 routes doorlopen, 5 breakpoints.
