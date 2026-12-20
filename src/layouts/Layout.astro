@@ -1,5 +1,5 @@
 ---
-import { company, locations } from '@/lib/data';
+import { company } from '@/lib/data';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import ChatWidget from '@/components/ChatWidget.astro';
@@ -19,9 +19,9 @@ interface Props {
 
 const {
   title,
-  description = 'KozijnConfigurator: stel online uw kunststof of aluminium kozijnen, hefschuifpui en deuren samen inclusief vakkundige inmeting en montage.',
+  description = 'CV Configurator: ontdek welke cv-ketel of hybride warmtepomp past bij uw woning. Stel uw installatie samen en ontvang een persoonlijk voorstel van een lokale installateur.',
   keywords = company.defaultKeywords,
-  ogImage = '/og-image.webp',
+  ogImage = '/hero-cv.webp',
   preloadImage,
   faqs,
   breadcrumbs,
@@ -59,7 +59,7 @@ const schemaGraph: Record<string, unknown>[] = [
       addressCountry: 'NL',
     },
     geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng },
-    areaServed: locations.map((l) => l.name),
+    areaServed: [company.city, company.region],
     openingHoursSpecification: company.openingHours
       .filter((h) => h.hours !== 'Gesloten')
       .map((h) => ({
@@ -107,7 +107,6 @@ if (faqs && faqs.length > 0) {
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -131,9 +130,7 @@ if (faqs && faqs.length > 0) {
   <body>
     <Header />
     <slot />
-    <div class="hidden" aria-hidden="true">
-      <Footer />
-    </div>
+    <Footer />
 
     {/* Mobile bottom CTA bar — global, reveals on scroll past hero */}
     <div id="mobile-cta-bar" class="md:hidden fixed bottom-3.5 left-3.5 right-3.5 z-[9998] rounded-2xl bg-brand-dark/95 backdrop-blur-md border border-white/15 shadow-2xl p-2.5 transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
@@ -144,7 +141,7 @@ if (faqs && faqs.length > 0) {
         </button>
         <button type="button" data-mobile-scroll-form class="bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-xs sm:text-sm py-3 px-3 rounded-xl shadow-md flex items-center justify-center gap-1.5 transition-colors">
           <Icon name="clipboard" class="w-4 h-4" />
-          Offerte Aanvragen
+          Voorstel aanvragen
         </button>
       </div>
     </div>

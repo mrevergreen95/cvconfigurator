@@ -4,25 +4,23 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 
 const config = [
-  { file: 'hero-kozijnen.webp', maxWidth: 1400, quality: 74 },
-  { file: 'hero-bg.webp', maxWidth: 1400, quality: 72 },
+  { file: 'hero-cv.webp', maxWidth: 1400, quality: 74 },
   { file: 'og-image.webp', maxWidth: 1400, quality: 72 },
 ];
 
-const specConfig = { maxWidth: 760, quality: 70 };
+const studioConfig = { maxWidth: 900, quality: 70 };
 
 const publicDir = path.join(root, '..', 'public');
 
 const REQUIRED_WEBPS = [
-  'hero-kozijnen.webp',
-  'hero-bg.webp',
+  'hero-cv.webp',
   'og-image.webp',
-  'configurator/kozijn-bg-rood.webp',
-  'configurator/kozijn-bg-donker.webp',
-  'configurator/pui-bg-rood.webp',
-  'configurator/pui-bg-donker.webp',
+  'configurator/cv-zolder.webp',
+  'configurator/cv-berging.webp',
+  'configurator/cv-buiten.webp',
+  'configurator/cv-comfort.webp',
 ];
-const RAW_BASE = 'https://raw.githubusercontent.com/mrevergreen95/kozijnconfigurator/main/public/';
+const RAW_BASE = 'https://raw.githubusercontent.com/mrevergreen95/cvconfigurator/main/public/';
 
 async function healCorruptedWebps() {
   const fs = await import('node:fs/promises');
@@ -49,6 +47,7 @@ async function healCorruptedWebps() {
 
 async function compress(file, maxWidth, quality) {
   const filePath = path.join(publicDir, file);
+  try { await fs.access(filePath); } catch { return; }
   const sharp = (await import('sharp')).default;
   const meta = await sharp(filePath).metadata();
   if ((meta.width ?? 0) <= maxWidth) {
@@ -68,9 +67,8 @@ try {
   for (const { file, maxWidth, quality } of config) {
     await compress(file, maxWidth, quality);
   }
-  const files = await (await import('node:fs/promises')).readdir(publicDir);
-  for (const file of files.filter((f) => /^(spec-|gallery-)/.test(f) && f.endsWith('.webp'))) {
-    await compress(file, specConfig.maxWidth, specConfig.quality);
+  for (const rel of REQUIRED_WEBPS.filter((f) => f.startsWith('configurator/'))) {
+    await compress(rel, studioConfig.maxWidth, studioConfig.quality);
   }
 } catch (err) {
   if (err?.code === 'ERR_MODULE_NOT_FOUND' || err?.code === 'MODULE_NOT_FOUND') {

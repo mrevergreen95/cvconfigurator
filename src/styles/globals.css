@@ -2,23 +2,25 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-brand-primary: #1e6fd9;
-  --color-brand-primary-dark: #1558b0;
-  --color-brand-dark: #0b2239;
-  --color-brand-tint: #e7f1fc;
-  --color-text-dark: #0f172a;
-  --color-text-muted: #64748b;
+  --color-brand-primary: #F97316;
+  --color-brand-primary-dark: #EA580C;
+  --color-brand-dark: #0F2239;
+  --color-brand-navy: #173653;
+  --color-brand-tint: #FEF1E4;
+  --color-hybrid: #059669;
+  --color-text-dark: #152538;
+  --color-text-muted: #5b6b7e;
   --font-brand: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 :root,
 html[data-skin="1"] {
-  --brand: #1e6fd9;
-  --brand-dark: #1558b0;
-  --brand-deep: #0b2239;
-  --brand-tint: #e7f1fc;
-  --text-dark: #0f172a;
-  --text-muted: #64748b;
+  --brand: #F97316;
+  --brand-dark: #EA580C;
+  --brand-deep: #0F2239;
+  --brand-tint: #FEF1E4;
+  --text-dark: #152538;
+  --text-muted: #5b6b7e;
   --ui-radius-card: 1rem;
   --ui-radius-btn: 0.75rem;
   --ui-section-alt: #f8fafc;
@@ -46,7 +48,7 @@ html {
 body {
   font-family: var(--font-brand);
   color: var(--text-dark);
-  background: #ffffff;
+  background: #F4F7FA;
 }
 
 @keyframes kenburns {
@@ -162,8 +164,8 @@ body {
   text-overflow: ellipsis;
 }
 
-.lead-form-card [data-studio-quick-bar],
-.lead-form-card [data-studio-roof-toggle] {
+.lead-form-card [data-studio-chips],
+.lead-form-card [data-studio-tabs] {
   max-width: 100%;
 }
 
@@ -211,8 +213,8 @@ body {
     margin-left: auto;
   }
 
-  .lead-form-card [data-studio-quick-bar],
-  .lead-form-card [data-studio-roof-toggle] {
+  .lead-form-card [data-studio-chips],
+  .lead-form-card [data-studio-tabs] {
     flex: 1 1 100%;
   }
 
@@ -378,7 +380,7 @@ body {
 .wg-local-pin:hover .wg-local-tag small,
 .wg-local-pin:focus-visible .wg-local-tag small,
 .wg-local-pin.is-active .wg-local-tag small {
-  color: #b9dcff;
+  color: #fed7aa;
 }
 .wg-local-legend {
   position: absolute;
@@ -408,7 +410,7 @@ body {
 [data-loc-slug].is-map-active {
   border-color: var(--brand);
   background: var(--brand-tint);
-  box-shadow: 0 8px 18px rgba(30, 111, 217, 0.12);
+  box-shadow: 0 8px 18px rgba(249, 115, 22, 0.14);
 }
 @media (max-width: 640px) {
   .wg-local-map { min-height: 440px; }

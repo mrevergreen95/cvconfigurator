@@ -20,7 +20,7 @@ const addLazyLoading = () => {
 };
 
 export default defineConfig({
-  site: 'https://abcloodgieter.nl',
+  site: 'https://cvconfigurator.nl',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],
